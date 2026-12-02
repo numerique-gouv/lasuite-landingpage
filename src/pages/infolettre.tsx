@@ -1,9 +1,9 @@
 import Image from 'next/image'
-import { FormEvent, useRef, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Layout } from '@/components/Layout'
 import { Button } from '@/components/ui-kit-v2/Button'
 import { SupportField } from '@/components/support/SupportField'
-import { NEWSLETTER_FORM } from '@/constant'
+import type { NewsletterSignupResponse } from '@/pages/api/infolettre/inscription'
 import WelcomeLaSuite from '@/assets/welcomesuite.png'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -17,6 +17,11 @@ export default function Infolettre() {
   const [serverMessage, setServerMessage] = useState<string | null>(null)
   const emailRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null)
   const honeypotRef = useRef<HTMLInputElement>(null)
+  const startedAt = useRef(0)
+
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -34,25 +39,37 @@ export default function Infolettre() {
       return
     }
 
-    // Same fields as the Brevo embed script (honeypot included)
-    const body = new FormData()
-    body.append('EMAIL', value)
-    body.append('email_address_check', honeypotRef.current?.value ?? '')
-    body.append('locale', 'fr')
-
     setStatus('submitting')
     setServerMessage(null)
     try {
-      const res = await fetch(`${NEWSLETTER_FORM}?isAjax=1`, {
+      // Our own API route talks to Brevo: the browser never calls Brevo
+      const res = await fetch('/api/infolettre/inscription', {
         method: 'POST',
-        body,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          email: value,
+          website: honeypotRef.current?.value ?? '',
+          startedAt: startedAt.current || undefined,
+        }),
       })
-      const data = await res.json().catch(() => null)
-      if (res.ok && data?.success) {
+      const data: NewsletterSignupResponse | null = await res
+        .json()
+        .catch(() => null)
+      if (data?.status === 'success') {
         setStatus('success')
         return
       }
-      setServerMessage(data?.message ?? null)
+      if (data?.status === 'error' && data.code === 'invalid') {
+        setError(data.fields?.email ?? 'Adresse e-mail invalide.')
+        setStatus('idle')
+        emailRef.current?.focus()
+        return
+      }
+      setServerMessage(
+        data?.status === 'error' && data.code === 'rate_limited'
+          ? 'Trop de tentatives depuis votre connexion. Réessayez dans quelques minutes.'
+          : null
+      )
       setStatus('error')
     } catch {
       setStatus('error')
@@ -118,11 +135,11 @@ export default function Infolettre() {
                   required
                 />
 
-                {/* Brevo anti-spam honeypot */}
+                {/* Anti-spam honeypot, hidden from humans */}
                 <input
                   ref={honeypotRef}
                   type="text"
-                  name="email_address_check"
+                  name="website"
                   defaultValue=""
                   tabIndex={-1}
                   autoComplete="off"
