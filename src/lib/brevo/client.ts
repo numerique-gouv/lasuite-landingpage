@@ -76,6 +76,10 @@ export const getFolderLists = async (
  * It never removes the contact from any other list: an existing contact is
  * updated with `PUT /contacts/{email}`, whose `listIds` only adds (removing
  * would require `unlinkListIds`, which we never send).
+ *
+ * Attributes are only set when the contact is created: an existing contact's
+ * data (name, job title…) is never overwritten, since anyone can submit any
+ * email address.
  */
 export const addContactToLists = async ({
   email,
@@ -102,7 +106,7 @@ export const addContactToLists = async ({
 
   await brevoRequest(
     `/contacts/${encodeURIComponent(email)}?identifierType=email_id`,
-    { method: 'PUT', body: { attributes, listIds } }
+    { method: 'PUT', body: { listIds } }
   )
   return 'updated'
 }
