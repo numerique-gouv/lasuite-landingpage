@@ -401,9 +401,6 @@ export default function Webinaires({ sessions: availableSessions }: Props) {
               </li>
             ))}
           </ul>
-          <div className="mt-8 hidden lg:block">
-            <Image src={WelcomeLaSuite} width={240} alt="" />
-          </div>
         </section>
 
         <section
