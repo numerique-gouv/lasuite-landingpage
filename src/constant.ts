@@ -11,8 +11,8 @@ export const NEWSLETTER_FORM =
 /** Newsletter signup page on the site (on-brand Brevo form) */
 export const NEWSLETTER_PAGE = '/infolettre'
 
-export const WEBINAIRE_URL =
-  'https://4f0df3d6.sibforms.com/serve/MUIFAM04omZ5l-BIAyEWSC8KKbXjrZ-mnM3gywzBFVt7yJJVATMb_Kct_JEuCEWaSiBnPSxUDSLkcMf-3DCTy1DHEjgVrxiY4BIZA43L5amMjiqTOpczMPvxkZfg--0pIED0XaSsrpxocCSicdRGPQGvszgHDnmaJfWaJuIDw5h0i3pDotP-XZpY-usa2LRZj6MadTh0C_sVMLHS'
+/** Page d'inscription aux webinaires du site (formulaire Brevo à la charte) */
+export const WEBINAIRE_PAGE = '/webinaires'
 
 export const CALCOM_URL =
   'https://cal.com/team/rdv-lasuite/la-suite-pour-votre-organisation-publique'
@@ -25,7 +25,7 @@ const allConstants = {
   MATOMO_ID,
   NEWSLETTER_FORM,
   NEWSLETTER_PAGE,
-  WEBINAIRE_URL,
+  WEBINAIRE_PAGE,
   CALCOM_URL,
 }
 
