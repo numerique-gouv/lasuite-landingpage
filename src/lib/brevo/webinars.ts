@@ -7,7 +7,7 @@
  *   AAAA-MM-JJ HH:MM | Titre        (Paris time)
  *   2026-12-10 10:00 | Présentation de Visio
  *
- * Lists whose name does not follow this format are ignored (and logged).
+ * Lists whose name does not follow this format are ignored.
  * Sessions are hidden as soon as they start, or when marked as full with a
  * "complet" segment (case-insensitive), e.g.:
  *
@@ -130,12 +130,9 @@ const loadSessions = async (): Promise<WebinarSession[]> => {
   for (const list of lists) {
     // full sessions are hidden (and refused by the signup route)
     if (isFull(list.name)) continue
+    // lists that don't follow the naming convention are silently ignored
     const session = parseSession(list)
     if (session) sessions.push(session)
-    else
-      console.warn(
-        `[webinaires] Brevo list ${list.id} ignored, name must be "AAAA-MM-JJ HH:MM | Titre": "${list.name}"`
-      )
   }
   return sessions.sort((a, b) => a.startsAt.localeCompare(b.startsAt))
 }
