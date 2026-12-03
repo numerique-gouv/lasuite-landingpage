@@ -7,6 +7,7 @@ import Script from 'next/script'
 import { DsfrHeader } from '@/components/DsfrHeader'
 import { DsfrFooter } from '@/components/DsfrFooter'
 import { ServicePageContent } from '@/components/ServicePageContent'
+import { SkipLinks } from '@/components/SkipLinks'
 import { TITLE_SITE } from '@/constant'
 import '@gouvfr/dsfr/dist/dsfr/dsfr.css'
 
@@ -26,6 +27,7 @@ export default function ServiceLandingPage({ data }: { data: EntrySchema }) {
           content={`${data.title} - ${TITLE_SITE}`}
         />
       </Head>
+      <SkipLinks />
       <div className="enable-dsfr">
         <DsfrHeader navItems={data.main_menu || []} />
         <ServicePageContent data={data} />

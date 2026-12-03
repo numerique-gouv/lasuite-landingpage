@@ -11,6 +11,7 @@ import { FAQ } from '@/components/cms-blocks/FAQ'
 import { SuiteNumerique } from '@/components/cms-blocks/SuiteNumerique'
 import { Screenshot } from '@/components/cms-blocks/Screenshot'
 import { type EntrySchema } from '@/cms/collections/service-page'
+import { MAIN_CONTENT_ID } from '@/components/SkipLinks'
 import { Raw } from './Raw'
 
 /**
@@ -46,7 +47,7 @@ export const ServicePageContent = ({
     loadDsfr()
   }, [])
   return (
-    <main className="enable-dsfr">
+    <main id={MAIN_CONTENT_ID} tabIndex={-1} className="enable-dsfr">
       <Hero
         {...data.hero}
         title={<Raw tag="span">{data.hero.title}</Raw>}

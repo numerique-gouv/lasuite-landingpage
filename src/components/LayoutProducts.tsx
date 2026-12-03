@@ -7,6 +7,7 @@ import { MetaHeader } from '@/components/MetaHeader'
 import React from 'react'
 import { useTranslations } from '@/locales/useTranslations'
 import { StatusBanner } from '@/components/content-blocks/StatusBanner'
+import { MAIN_CONTENT_ID, SkipLinks } from '@/components/SkipLinks'
 import type { EntrySchema as StatusBannerEntry } from '@/cms/collections/status-banner'
 
 export type ProductContent = Record<string, any>
@@ -54,6 +55,7 @@ export const LayoutProducts: React.FC<{
         />
       </Head>
       <MetaHeader description={content.hero?.subtitle} />
+      <SkipLinks />
       {statusBanner && <StatusBanner {...statusBanner} />}
       {content?.top_banner && (
         <TopToastBanner
@@ -68,7 +70,9 @@ export const LayoutProducts: React.FC<{
         slug={product.slug}
         productTitle={product.title}
       />
-      <main>{children}</main>
+      <main id={MAIN_CONTENT_ID} tabIndex={-1}>
+        {children}
+      </main>
       <Footer links={content.footer_links} />
     </div>
   )

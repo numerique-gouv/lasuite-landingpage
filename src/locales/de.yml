@@ -20,6 +20,10 @@ common:
   testimonial_next: Nächstes Testimonial
   testimonial_position: Testimonial {current} von {total}
   testimonial_announcement: Anzeige von Testimonial {current} von {total}.
+skiplinks:
+  label: Schnellzugriff
+  content: Inhalt
+  footer: Fußzeile
 head:
   homepage_og_title: Arbeiten mit der digitalen Suite
   meta_desc: Die digitale Suite vereint alle Akteure und Fachkräfte im öffentlichen Bereich.
