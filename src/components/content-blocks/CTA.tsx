@@ -15,6 +15,10 @@ type CTAData = {
   }
 }
 
+// L'anneau DSFR (#0a76f6) sur le fond brand-550 fait ~1,3:1. Le blanc, décalé, passe 3:1 (RGAA 10.7).
+const focusOnBrand =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+
 export const CTA: React.FC<CTAData> = ({ description, button, image }) => {
   return (
     <div className="bg-brand-550 ">
@@ -31,7 +35,11 @@ export const CTA: React.FC<CTAData> = ({ description, button, image }) => {
           {button && (
             <>
               <div className="hidden md:block">
-                <Button href={button.path || '#'} variant="secondary_brand">
+                <Button
+                  href={button.path || '#'}
+                  variant="secondary_brand"
+                  className={focusOnBrand}
+                >
                   {button.title_desktop || button.title_mobile || 'Commencer'}
                 </Button>
               </div>
@@ -39,7 +47,7 @@ export const CTA: React.FC<CTAData> = ({ description, button, image }) => {
                 <Button
                   href={button.path || '#'}
                   variant="secondary_brand"
-                  className="bg-brand-050"
+                  className={`bg-brand-050 ${focusOnBrand}`}
                 >
                   {button.title_mobile || button.title_desktop || 'Commencer'}
                 </Button>
