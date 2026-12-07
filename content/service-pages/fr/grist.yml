@@ -88,6 +88,9 @@ main_menu:
       - title: Événements
         href: https://grist.numerique.gouv.fr/o/docs/cYXWdmoFt62T/Evenements-Communaute-Grist/p/4?embed=true
         description: Toutes les rencontres de la communauté
+      - title: Organiser un club utilisateurs Grist
+        href : https://docs.numerique.gouv.fr/docs/9e419060-e08b-4963-9730-d1a3b3e8cbda
+        description : Le kit pour préparer une rencontre près de chez vous
       - title: Webinaires
         href: https://grist.incubateur.anct.gouv.fr/o/anct/forms/h9jBoCCbpBvpBM1Yg46ZsL/7
         description: Participez aux prochains webinaires
