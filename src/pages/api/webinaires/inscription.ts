@@ -1,6 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { z } from 'zod'
-import { addContactToLists, isBrevoConfigured } from '@/lib/brevo/client'
+import {
+  addContactToLists,
+  isBrevoConfigured,
+  trackEvent,
+} from '@/lib/brevo/client'
 import { getUpcomingSessions } from '@/lib/brevo/webinars'
 import { createRateLimiter, getClientIp, looksLikeBot } from '@/lib/signupGuard'
 
@@ -75,14 +79,16 @@ export default async function handler(
 
   try {
     // Only upcoming sessions of the webinar folder can be subscribed to
-    const upcomingIds = new Set((await getUpcomingSessions()).map((s) => s.id))
+    const upcoming = await getUpcomingSessions()
     const sessionIds = [...new Set(data.sessionIds)]
-    if (!sessionIds.every((id) => upcomingIds.has(id))) {
+    const sessions = upcoming.filter((s) => sessionIds.includes(s.id))
+    if (sessions.length !== sessionIds.length) {
       return res.status(409).json({ status: 'error', code: 'session_closed' })
     }
 
+    const email = data.email.toLowerCase()
     await addContactToLists({
-      email: data.email.toLowerCase(),
+      email,
       listIds: consentListId ? [...sessionIds, consentListId] : sessionIds,
       attributes: {
         NOM: data.lastName,
@@ -90,6 +96,26 @@ export default async function handler(
         JOB_TITLE: data.jobTitle,
       },
     })
+
+    // Triggers the Brevo automation (confirmation email…), whatever the
+    // sessions are. A failure here must not fail the signup itself.
+    await trackEvent({
+      email,
+      name: 'webinar_signup',
+      properties: {
+        first_name: data.firstName,
+        sessions: sessions.map((s) => ({
+          list_id: s.id,
+          title: s.title,
+          date: s.dateLabel,
+          time: s.time,
+          starts_at: s.startsAt,
+        })),
+      },
+    }).catch((error) =>
+      console.error('[webinaires] Brevo webinar_signup event failed:', error)
+    )
+
     return res.status(200).json({ status: 'success' })
   } catch (error) {
     console.error('[webinaires] Brevo signup failed:', error)

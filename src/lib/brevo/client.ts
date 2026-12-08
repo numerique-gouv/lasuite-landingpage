@@ -110,3 +110,29 @@ export const addContactToLists = async ({
   )
   return 'updated'
 }
+
+/**
+ * Sends a custom event for a contact, e.g. to trigger a Brevo automation
+ * ("custom event" entry point) without depending on list ids.
+ * The contact must already exist.
+ *
+ * https://developers.brevo.com/reference/createevent
+ */
+export const trackEvent = async ({
+  email,
+  name,
+  properties,
+}: {
+  email: string
+  name: string
+  properties?: Record<string, unknown>
+}) => {
+  await brevoRequest('/events', {
+    method: 'POST',
+    body: {
+      event_name: name,
+      identifiers: { email_id: email },
+      event_properties: properties,
+    },
+  })
+}
