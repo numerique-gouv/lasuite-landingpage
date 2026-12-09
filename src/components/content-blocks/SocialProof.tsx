@@ -22,17 +22,18 @@ export const SocialProof: React.FC<{ socialProof: SocialProofProps }> = ({
           <Raw>{title}</Raw>
         </div>
       )}
-      <div
-        className="flex flex-row items-center mt-8 lg:mt-0 gap-[25px] md:gap-16 overflow-x-auto scroll-smooth scrollbar-hide md:snap-x md:snap-mandatory lg:snap-none px-1 pb-4 md:pb-0"
-        style={{ WebkitOverflowScrolling: 'touch' as any }}
-      >
+      <div className="mt-8 grid w-full min-w-0 grid-cols-3 items-center justify-items-center gap-x-4 gap-y-6 px-6 pb-4 md:flex md:w-auto md:snap-x md:snap-mandatory md:flex-row md:justify-start md:gap-16 md:overflow-x-auto md:scroll-smooth md:px-1 md:pb-0 lg:mt-0 lg:snap-none">
         {items.map((item, idx) => (
-          <div key={`social-proof-${idx}`} className="snap-start shrink-0">
+          <div
+            key={`social-proof-${idx}`}
+            className="flex min-w-0 items-center justify-center md:shrink-0 md:snap-start"
+          >
             <Image
               src={`/assets/${item.src}`}
               alt={item.title}
               height={item.height || 32}
               width={item.width || 80}
+              className="h-auto max-w-full object-contain md:max-w-none"
             />
           </div>
         ))}
