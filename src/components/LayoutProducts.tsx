@@ -7,7 +7,7 @@ import { MetaHeader } from '@/components/MetaHeader'
 import React from 'react'
 import { useTranslations } from '@/locales/useTranslations'
 import { StatusBanner } from '@/components/content-blocks/StatusBanner'
-import { MAIN_CONTENT_ID, SkipLinks } from '@/components/SkipLinks'
+import { MainContent, SkipLinks } from '@/components/SkipLinks'
 import type { EntrySchema as StatusBannerEntry } from '@/cms/collections/status-banner'
 
 export type ProductContent = Record<string, any>
@@ -70,9 +70,7 @@ export const LayoutProducts: React.FC<{
         slug={product.slug}
         productTitle={product.title}
       />
-      <main id={MAIN_CONTENT_ID} tabIndex={-1}>
-        {children}
-      </main>
+      <MainContent>{children}</MainContent>
       <Footer links={content.footer_links} />
     </div>
   )

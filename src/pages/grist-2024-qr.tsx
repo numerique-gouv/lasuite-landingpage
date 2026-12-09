@@ -1,16 +1,12 @@
 import GristGouvLogo from '@/assets/grist-summit/gristgouv-hex.svg'
 import Image from 'next/image'
 import { Button } from '@/components/Button'
-import { MAIN_CONTENT_ID, SkipLinks } from '@/components/SkipLinks'
+import { MainContent, SkipLinks } from '@/components/SkipLinks'
 export default function GristParisSummit2024() {
   return (
     <>
       <SkipLinks includeFooter={false} />
-      <main
-        id={MAIN_CONTENT_ID}
-        tabIndex={-1}
-        className="max-w-[640px] mx-auto"
-      >
+      <MainContent className="max-w-[640px] mx-auto">
         <div className="p-4 flex items-center gap-4">
           <Image className="w-[60px] h-auto" src={GristGouvLogo} alt="" />
           <h1 className="text-blue-1 text-2xl font-extrabold">
@@ -76,7 +72,7 @@ export default function GristParisSummit2024() {
             </Button>
           </p>
         </div>
-      </main>
+      </MainContent>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { BlockFAQ } from '@/components/content-blocks'
 import { Button } from '@/components/ui-kit-v2/Button'
 import { Footer } from '@/components/Footer'
-import { MAIN_CONTENT_ID, SkipLinks } from '@/components/SkipLinks'
+import { MainContent, SkipLinks } from '@/components/SkipLinks'
 import { ContentSection } from '@/components/ContentSection'
 import SuiteLogo from '@/assets/logo/lasuite.svg'
 import { useEffect, useState } from 'react'
@@ -915,7 +915,7 @@ export default function Resana2027Page() {
     <div className="min-h-screen flex flex-col text-body">
       <SkipLinks />
       <HeaderResana2027 />
-      <main id={MAIN_CONTENT_ID} tabIndex={-1}>
+      <MainContent>
         <FadeInSection>
           <BlockHeroResana2027 />
           <CalendrierResana2027 />
@@ -938,7 +938,7 @@ export default function Resana2027Page() {
         <FadeInSection>
           <FooterLaSuiteResana2027 />
         </FadeInSection>
-      </main>
+      </MainContent>
       <Footer />
     </div>
   )

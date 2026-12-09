@@ -6,7 +6,7 @@ import { MetaHeader } from '@/components/MetaHeader'
 import React from 'react'
 import { useTranslations } from '@/locales/useTranslations'
 import { StatusBanner } from '@/components/content-blocks/StatusBanner'
-import { MAIN_CONTENT_ID, SkipLinks } from '@/components/SkipLinks'
+import { MainContent, SkipLinks } from '@/components/SkipLinks'
 import type { EntrySchema as StatusBannerEntry } from '@/cms/collections/status-banner'
 
 export const Layout: React.FC<{
@@ -73,9 +73,7 @@ export const Layout: React.FC<{
         loginUrl={loginUrl}
         translation={title == TITLE_SITE}
       />
-      <main {...props} id={MAIN_CONTENT_ID} tabIndex={-1}>
-        {props.children}
-      </main>
+      <MainContent {...props}>{props.children}</MainContent>
       <Footer supportChannel={isHomepage ? 'lasuite' : undefined} />
     </div>
   )
