@@ -20,6 +20,10 @@ common:
   testimonial_next: Volgende testimonial
   testimonial_position: Testimonial {current} van {total}
   testimonial_announcement: Weergave van testimonial {current} van {total}.
+skiplinks:
+  label: Snelle toegang
+  content: Inhoud
+  footer: Voettekst
 head:
   homepage_og_title: Werk met de digitale Suite
   meta_desc: De digitale Suite brengt alle agenten en professionals in de publieke sector samen.

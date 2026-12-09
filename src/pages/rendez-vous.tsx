@@ -1,4 +1,5 @@
 import { NavBar } from '@/components/NavBar'
+import { MainContent, SkipLinks } from '@/components/SkipLinks'
 import WelcomeLaSuite from '@/assets/welcomesuite.png'
 import Image from 'next/image'
 import { Button } from '@/components/ui-kit-v2/Button'
@@ -135,8 +136,9 @@ export default function RendezVous() {
 
   return (
     <div className="min-h-screen flex flex-col text-body">
+      <SkipLinks includeFooter={false} />
       <NavBar isLogoGouv={false} />
-      <div className="mt-12 mx-auto max-w-[410px] w-full">
+      <MainContent className="mt-12 mx-auto max-w-[410px] w-full">
         <div className="p-6">
           {stepId === 'start' && (
             <>
@@ -457,7 +459,7 @@ export default function RendezVous() {
             </>
           )}
         </div>
-      </div>
+      </MainContent>
     </div>
   )
 }

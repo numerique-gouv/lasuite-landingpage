@@ -6,6 +6,7 @@ import { MetaHeader } from '@/components/MetaHeader'
 import React from 'react'
 import { useTranslations } from '@/locales/useTranslations'
 import { StatusBanner } from '@/components/content-blocks/StatusBanner'
+import { MainContent, SkipLinks } from '@/components/SkipLinks'
 import type { EntrySchema as StatusBannerEntry } from '@/cms/collections/status-banner'
 
 export const Layout: React.FC<{
@@ -65,13 +66,14 @@ export const Layout: React.FC<{
             : `${pageTitle} - ${t('head.tagline')}`
         }
       />
+      <SkipLinks />
       {statusBanner && <StatusBanner {...statusBanner} />}
       <NavBar
         logo={logo}
         loginUrl={loginUrl}
         translation={title == TITLE_SITE}
       />
-      <main {...props}>{props.children}</main>
+      <MainContent {...props}>{props.children}</MainContent>
       <Footer supportChannel={isHomepage ? 'lasuite' : undefined} />
     </div>
   )

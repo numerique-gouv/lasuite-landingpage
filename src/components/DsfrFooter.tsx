@@ -1,11 +1,17 @@
 import { useTranslations } from '@/locales/useTranslations'
 import Link from 'next/link'
+import { FOOTER_ID, SKIP_TARGET_CLASS } from '@/components/SkipLinks'
 
 export const DsfrFooter = () => {
   const t = useTranslations()
   const newWindow = t('common.new_window')
   return (
-    <footer className="fr-footer" role="contentinfo" id="footer">
+    <footer
+      className={`fr-footer ${SKIP_TARGET_CLASS}`}
+      role="contentinfo"
+      id={FOOTER_ID}
+      tabIndex={-1}
+    >
       <div className="fr-container">
         <div className="fr-footer__body border-t-2 border-gray-025">
           <div className="fr-footer__brand fr-enlarge-link">

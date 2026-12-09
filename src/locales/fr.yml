@@ -24,6 +24,10 @@ common:
   testimonial_next: Témoignage suivant
   testimonial_position: Témoignage {current} sur {total}
   testimonial_announcement: Affichage du témoignage {current} sur {total}.
+skiplinks:
+  label: Accès rapide
+  content: Contenu
+  footer: Pied de page
 head:
   homepage_og_title: LaSuite - L'espace de travail ouvert et souverain des agents de l'État
   meta_desc: Une suite cohérente d'outils open source, sécurisés et simples d'utilisation, conçus pour aider les agents publics à créer, organiser, décider et collaborer en toute confiance.

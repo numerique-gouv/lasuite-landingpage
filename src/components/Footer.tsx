@@ -5,6 +5,7 @@ import { useTranslations } from '@/locales/useTranslations'
 import Image from 'next/image'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import { SupportButton } from '@/components/support/SupportButton'
+import { FOOTER_ID, SKIP_TARGET_CLASS } from '@/components/SkipLinks'
 
 const hover =
   'hover:underline hover:decoration-2 hover:underline-offset-4 transition ease-in-out delay-50 duration-300 hover:cursor-pointer'
@@ -45,7 +46,11 @@ export const Footer = ({
     ? links.filter((link) => link?.title && link?.url)
     : []
   return (
-    <footer className="py-8 mt-auto bg-white border-t border-gray-025">
+    <footer
+      id={FOOTER_ID}
+      tabIndex={-1}
+      className={`py-8 mt-auto bg-white border-t border-gray-025 ${SKIP_TARGET_CLASS}`}
+    >
       <div className="fr-container max-w-container">
         <div className="flex flex-wrap justify-between mb-6">
           <Link

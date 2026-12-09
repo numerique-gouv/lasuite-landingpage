@@ -21,6 +21,10 @@ common:
   testimonial_next: Next testimonial
   testimonial_position: Testimonial {current} of {total}
   testimonial_announcement: Showing testimonial {current} of {total}.
+skiplinks:
+  label: Quick access
+  content: Content
+  footer: Footer
 head:
   homepage_og_title: Work with LaSuite
   meta_desc:
